@@ -107,9 +107,39 @@ footer{
    <p>Join the tournament</p>
   </div>
  </div>
- <p style="text-align:center">
-  Registration system coming soon.
- </p>
+ <form id="registerForm">
+  <h2>TEAM REGISTRATION</h2>
+
+  <label>Team Name</label>
+  <input type="text" id="teamName" required>
+
+  <label>Captain Name</label>
+  <input type="text" id="captainName" required>
+
+  <label>Captain Phone</label>
+  <input type="tel" id="captainPhone" required>
+
+  <h3>PLAYER DETAILS</h3>
+
+  <div id="players"></div>
+
+  <button type="submit">SUBMIT REGISTRATION</button>
+  <p id="registerMessage"></p>
+</form>
+
+<script>
+const players = document.getElementById("players");
+
+for (let i = 1; i <= 5; i++) {
+  players.innerHTML += `
+    <h4>Player ${i}</h4>
+    <input type="text" id="player${i}Name"
+      placeholder="Player ${i} Name" required>
+    <input type="text" id="player${i}Id"
+      placeholder="Mobile Legends Player ID" required>
+  `;
+}
+</script>
 </section>
 
 <section id="schedule">
@@ -154,6 +184,46 @@ const supabaseClient = supabase.createClient(
 );
 
 console.log("BAYA MLBB Supabase connected!");
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("registerMessage");
+  const button = this.querySelector('button[type="submit"]');
+
+  message.textContent = "Submitting...";
+  button.disabled = true;
+
+  const team = {
+    team_name: document.getElementById("teamName").value.trim(),
+    captain_name: document.getElementById("captainName").value.trim(),
+    captain_phone: document.getElementById("captainPhone").value.trim()
+  };
+
+  for (let i = 1; i <= 5; i++) {
+    team[`player${i}_name`] =
+      document.getElementById(`player${i}Name`).value.trim();
+
+    team[`player${i}_id`] =
+      document.getElementById(`player${i}Id`).value.trim();
+  }
+
+  const { error } = await supabaseClient
+    .from("teams")
+    .insert([team]);
+
+  button.disabled = false;
+
+  if (error) {
+    message.textContent = "Registration failed. Please try again.";
+    console.error(error);
+  } else {
+    message.textContent = "Registration successful!";
+    this.reset();
+  }
+});
+
 </script>
 </body>
 </html>
