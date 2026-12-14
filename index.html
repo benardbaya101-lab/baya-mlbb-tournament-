@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAYA MLBB TOURNAMENT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090711;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#100c20;
+ padding:18px;
+ border-bottom:1px solid #9b65ff;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{color:#e8bd56;font-weight:bold;font-size:20px}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{
+ text-align:center;
+ padding:75px 20px;
+ background:linear-gradient(135deg,#170d31,#090711,#32115b);
+}
+.hero h1{
+ font-size:42px;
+ color:#f0c75e;
+ margin:15px 0;
+}
+.hero p{color:#c9bfd9}
+.btn{
+ display:inline-block;
+ padding:13px 22px;
+ background:#e9bd52;
+ color:#170d20;
+ text-decoration:none;
+ font-weight:bold;
+ border-radius:6px;
+ margin:8px;
+}
+section{padding:45px 20px;max-width:1000px;margin:auto}
+h2{color:#e9bd52;text-align:center}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:15px;
+}
+.card{
+ background:#171126;
+ border:1px solid #49316d;
+ padding:22px;
+ border-radius:10px;
+ text-align:center;
+}
+.card h3{color:#d8b4ff}
+.status{color:#a98ae5}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#9389a8;
+ border-top:1px solid #30233f;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">👑 BAYA MLBB</div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#register">REGISTER</a>
+  <a href="#schedule">SCHEDULE</a>
+  <a href="#live">LIVE</a>
+  <a href="#ranking">RANKING</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <p>WELCOME TO</p>
+ <h1>BAYA MLBB TOURNAMENT</h1>
+ <p>THE BATTLE BEGINS HERE</p>
+ <p>5 VS 5 | FREE ENTRY | ESPORTS</p>
+ <a class="btn" href="#register">REGISTER TEAM</a>
+ <a class="btn" href="#schedule">VIEW SCHEDULE</a>
+</div>
+
+<section id="register">
+ <h2>TEAM REGISTRATION</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>5 VS 5</h3>
+   <p>5 players per team</p>
+  </div>
+  <div class="card">
+   <h3>FREE ENTRY</h3>
+   <p>No registration fee</p>
+  </div>
+  <div class="card">
+   <h3>OPEN REGISTRATION</h3>
+   <p>Join the tournament</p>
+  </div>
+ </div>
+ <p style="text-align:center">
+  Registration system coming soon.
+ </p>
+</section>
+
+<section id="schedule">
+ <h2>TOURNAMENT SCHEDULE</h2>
+ <div class="card">
+  <p class="status">NO MATCH SCHEDULED YET</p>
+  <p>Official match schedule will appear here.</p>
+ </div>
+</section>
+
+<section id="live">
+ <h2>LIVE MATCH</h2>
+ <div class="card">
+  <p>🔴 LIVE STREAM</p>
+  <p>No live match right now.</p>
+ </div>
+</section>
+
+<section id="ranking">
+ <h2>TEAM LEADERBOARD</h2>
+ <div class="card">
+  <p>🏆 OFFICIAL TEAM RANKING</p>
+  <p>Leaderboard will appear here.</p>
+ </div>
+</section>
+
+<footer>
+ <p>© 2026 BAYA MLBB TOURNAMENT</p>
+ <p>POWERED BY BAYA ESPORTS ARENA</p>
+</footer>
+
+</body>
+</html>
