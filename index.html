@@ -126,11 +126,12 @@ footer{
   <p>🔴 LIVE STREAM</p>
   <p>No live match right now.</p>
  </div>
-</section>
+</section
+>
 
 <section id="ranking">
  <h2>TEAM LEADERBOARD</h2>
- <div class="card">
+ <div class="card">.  sb_publishable_d4DuEPCdg4R9IjHxOYhV0w_VvID_Vrfsb_publishable_d4DuEPCdg4R9IjHxOYhV0w_VvID_Vrf
   <p>🏆 OFFICIAL TEAM RANKING</p>
   <p>Leaderboard will appear here.</p>
  </div>
@@ -141,5 +142,18 @@ footer{
  <p>POWERED BY BAYA ESPORTS ARENA</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://qifuwwiykdajpwvzcpxb.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_d4DuEPCdg4R9IjHxOYhV0w_VvID_Vrf";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("BAYA MLBB Supabase connected!");
+</script>
 </body>
 </html>
